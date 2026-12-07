@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="app.title">Closure Compiler</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <div class="brand">
+      <strong>Closure Compiler</strong>
+      <span id="version" class="muted">desktop</span>
+    </div>
+    <div class="actions">
+      <select id="language" class="language" aria-label="Language">
+        <option value="en">English</option>
+        <option value="zh">中文</option>
+      </select>
+      <button id="open" type="button" data-i18n="action.open">Open</button>
+      <button id="save" type="button" data-i18n="action.save">Save</button>
+      <button id="copy" type="button" data-i18n="action.copy">Copy output</button>
+      <button id="compile" type="button" class="primary" data-i18n="action.compile">Compile</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section class="pane">
+      <div class="pane-head">
+        <span data-i18n="label.input">Input</span>
+        <span id="input-stats" class="muted"></span>
+      </div>
+      <textarea id="input" spellcheck="false" autocomplete="off" autocapitalize="off" data-i18n-placeholder="placeholder.input"></textarea>
+    </section>
+
+    <aside class="options">
+      <label><span data-i18n="label.compilationLevel">Compilation level</span>
+        <select id="compilation-level">
+          <option value="WHITESPACE_ONLY">WHITESPACE_ONLY</option>
+          <option value="SIMPLE" selected>SIMPLE</option>
+          <option value="ADVANCED">ADVANCED</option>
+        </select>
+      </label>
+
+      <label><span data-i18n="label.warningLevel">Warning level</span>
+        <select id="warning-level">
+          <option value="QUIET">QUIET</option>
+          <option value="DEFAULT" selected>DEFAULT</option>
+          <option value="VERBOSE">VERBOSE</option>
+        </select>
+      </label>
+
+      <label><span data-i18n="label.languageIn">Language in</span>
+        <select id="language-in">
+          <option value="ECMASCRIPT_2020">ECMASCRIPT_2020</option>
+          <option value="ECMASCRIPT_2021">ECMASCRIPT_2021</option>
+          <option value="ECMASCRIPT_NEXT" selected>ECMASCRIPT_NEXT</option>
+        </select>
+      </label>
+
+      <label><span data-i18n="label.languageOut">Language out</span>
+        <select id="language-out">
+          <option value="ECMASCRIPT5">ECMASCRIPT5</option>
+          <option value="ECMASCRIPT_2015">ECMASCRIPT_2015</option>
+          <option value="ECMASCRIPT_2020" selected>ECMASCRIPT_2020</option>
+          <option value="ECMASCRIPT_NEXT">ECMASCRIPT_NEXT</option>
+        </select>
+      </label>
+
+      <label class="grow"><span data-i18n="label.outputWrapper">Output wrapper</span>
+        <textarea id="output-wrapper" spellcheck="false">(function(){
+%output%
+}).call(this);</textarea>
+      </label>
+    </aside>
+
+    <section class="pane">
+      <div class="pane-head">
+        <span data-i18n="label.output">Output</span>
+        <span id="output-stats" class="muted"></span>
+      </div>
+      <textarea id="output" readonly spellcheck="false" data-i18n-placeholder="placeholder.output"></textarea>
+    </section>
+  </main>
+
+  <footer class="status">
+    <span id="status" class="muted" data-i18n="status.ready">Ready</span>
+    <span id="savings" class="muted"></span>
+  </footer>
+</div>
+<script src="i18n.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

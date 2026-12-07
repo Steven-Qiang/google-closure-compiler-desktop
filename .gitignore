@@ -1,4 +1,12 @@
+# Editors
 .vscode
 *.log
-build
-node_modules
+
+# Node
+node_modules/
+build/
+
+# Tauri
+src-tauri/target/
+src-tauri/gen/
+src-tauri/binaries/

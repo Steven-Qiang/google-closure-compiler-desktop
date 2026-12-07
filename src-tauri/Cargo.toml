@@ -1,0 +1,30 @@
+[package]
+name = "closure-compiler-desktop"
+version = "2.0.0"
+description = "Desktop GUI for Google Closure Compiler"
+authors = ["Steven-Qiang"]
+edition = "2021"
+rust-version = "1.90"
+
+[lib]
+name = "closure_compiler_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["devtools"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-shell = "2"
+tauri-plugin-clipboard-manager = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tauri-plugin-mcp-bridge = "0.13.3"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

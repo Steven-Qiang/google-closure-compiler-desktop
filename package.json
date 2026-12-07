@@ -1,43 +1,29 @@
 {
-  "name": "google-closure-compiler-desktop",
-  "version": "1.0.0",
-  "description": "Google Closure Compiler Desktop",
-  "main": "app/main.js",
-  "scripts": {
-    "start": "electron app",
-    "build": "cross-env ELECTRON_MIRROR=https://npm.taobao.org/mirrors/electron/ ELECTRON_CUSTOM_DIR=9.1.2 electron-builder --win --x64"
+  "name": "closure-compiler-desktop",
+  "version": "2.0.0",
+  "description": "Desktop GUI for Google Closure Compiler, built with Tauri",
+  "author": "Steven-Qiang <git@qiangmou.ren>",
+  "license": "MIT",
+  "packageManager": "pnpm@12.6.0",
+  "homepage": "https://github.com/Steven-Qiang/google-closure-compiler-desktop",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Steven-Qiang/google-closure-compiler-desktop.git"
   },
-  "build": {
-    "productName": "Google Closure Compiler Desktop",
-    "appId": "gcc-desktop",
-    "copyright": "强某人<2962051004@qq.com>",
-    "compression": "maximum",
-    "electronVersion": "9.1.2",
-    "directories": {
-      "output": "build"
-    },
-    "asar": true,
-    "win": {
-      "icon": "app/images/icon.ico",
-      "target": "nsis"
-    },
-    "linux": {
-      "icon": "app/images/icon.ico",
-      "target": "nsis"
-    },
-    "nsis": {
-      "allowToChangeInstallationDirectory": true,
-      "oneClick": false,
-      "menuCategory": true,
-      "allowElevation": false
-    },
-    "electronDownload": {
-      "mirror": "http://npm.taobao.org/mirrors/electron/"
-    }
+  "scripts": {
+    "sidecar": "node scripts/fetch-sidecar.mjs",
+    "dev": "node scripts/fetch-sidecar.mjs && tauri dev",
+    "build": "node scripts/fetch-sidecar.mjs && tauri build",
+    "tauri": "tauri",
+    "release": "semantic-release"
   },
   "devDependencies": {
-    "cross-env": "^7.0.2",
-    "electron": "9.1.2",
-    "electron-builder": "^22.8.0"
+    "@semantic-release/changelog": "^6.0.3",
+    "@semantic-release/exec": "^7.1.0",
+    "@semantic-release/git": "^10.0.1",
+    "@tauri-apps/cli": "^2",
+    "conventional-changelog-conventionalcommits": "^10.4.1",
+    "google-closure-compiler-windows": "^20261202.0.0",
+    "semantic-release": "^25.0.9"
   }
 }
