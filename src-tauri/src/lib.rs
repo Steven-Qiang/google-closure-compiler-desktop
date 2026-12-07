@@ -173,6 +173,12 @@ fn copy_text(app: AppHandle, text: String) -> Result<(), String> {
         .map_err(|error| format!("clipboard refused: {error}"))
 }
 
+/// Open a link in the user's default browser.
+#[tauri::command]
+fn open_url(url: String) -> Result<(), String> {
+    open::that(&url).map_err(|error| format!("could not open {url}: {error}"))
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let builder = tauri::Builder::default()
@@ -190,7 +196,8 @@ pub fn run() {
             compiler_version,
             open_file,
             save_file,
-            copy_text
+            copy_text,
+            open_url
         ])
         .run(tauri::generate_context!())
         .expect("error while running the application");

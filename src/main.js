@@ -169,6 +169,18 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+// Links inside the webview would otherwise navigate the window away from the interface.
+document.addEventListener('click', (event) => {
+  const link = event.target.closest('a[href^="http"]');
+
+  if (!link) {
+    return;
+  }
+
+  event.preventDefault();
+  guard(() => invoke('open_url', { url: link.href }).then(() => {}));
+});
+
 input.value = `function greet(name) {
   const parts = ['Hello', name];
   return parts.join(', ') + '!';

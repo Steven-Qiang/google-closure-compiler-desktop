@@ -2,7 +2,7 @@
 name = "closure-compiler-desktop"
 version = "2.0.0"
 description = "Desktop GUI for Google Closure Compiler"
-authors = ["Steven-Qiang"]
+authors = ["Steven-Qiang <git@qiangmou.ren>"]
 edition = "2021"
 rust-version = "1.90"
 
@@ -20,6 +20,7 @@ tauri-plugin-shell = "2"
 tauri-plugin-clipboard-manager = "2"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+open = "5"
 tauri-plugin-mcp-bridge = "0.13.3"
 
 [profile.release]

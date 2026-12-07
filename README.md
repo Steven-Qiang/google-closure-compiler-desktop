@@ -7,6 +7,10 @@ JavaScript, pick a compilation level, get minified output.
 
 Built with [Tauri](https://tauri.app) — the app is a few megabytes, not an embedded browser runtime.
 
+> **Download:** [latest release](https://github.com/Steven-Qiang/google-closure-compiler-desktop/releases/latest)
+> · **Source:** [github.com/Steven-Qiang/google-closure-compiler-desktop](https://github.com/Steven-Qiang/google-closure-compiler-desktop)
+> · **Author:** [Steven-Qiang](https://github.com/Steven-Qiang)
+
 ## What it does
 
 | | |
@@ -66,4 +70,4 @@ scripts/           sidecar fetch script
 
 ## License
 
-MIT
+Apache-2.0 © [Steven-Qiang](https://github.com/Steven-Qiang)

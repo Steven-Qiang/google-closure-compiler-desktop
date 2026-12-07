@@ -161,6 +161,20 @@ select {
   font-variant-numeric: tabular-nums;
 }
 
+.credit {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.credit a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.credit a:hover {
+  color: var(--accent);
+}
+
 .status .error { color: var(--err); }
 .status .ok { color: var(--ok); }
 .status .warn { color: var(--warn); }

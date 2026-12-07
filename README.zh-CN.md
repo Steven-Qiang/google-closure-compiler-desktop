@@ -7,6 +7,10 @@
 
 基于 [Tauri](https://tauri.app) 构建，安装包只有几 MB，不带一整个浏览器运行时。
 
+> **下载：** [最新版本](https://github.com/Steven-Qiang/google-closure-compiler-desktop/releases/latest)
+> · **仓库：** [github.com/Steven-Qiang/google-closure-compiler-desktop](https://github.com/Steven-Qiang/google-closure-compiler-desktop)
+> · **作者：** [Steven-Qiang](https://github.com/Steven-Qiang)
+
 ## 功能
 
 | | |
@@ -66,4 +70,4 @@ scripts/           sidecar 拉取脚本
 
 ## 许可证
 
-MIT
+Apache-2.0 © [Steven-Qiang](https://github.com/Steven-Qiang)
